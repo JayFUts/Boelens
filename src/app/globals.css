@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  --primary-blue: #3F647B;
+  --accent-orange: #E78C77;
+  --bg-beige: #e9e0db;
+  --white: #ffffff;
+  --foreground: #3F647B;
+}
+
+@theme inline {
+  --color-background: var(--bg-beige);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary-blue);
+  --color-accent: var(--accent-orange);
+  --color-beige: var(--bg-beige);
+  --font-sans: var(--font-manrope);
+}
+
+body {
+  background-color: var(--bg-beige);
+  color: var(--primary-blue);
+  font-family: "Manrope", sans-serif;
+}
+
+/* ─── Animations ──────────────────────────────────── */
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+/* ─── BDG Button ──────────────────────────────────── */
+
+.btn-bdg {
+  display: inline-block;
+  padding: 15px 30px;
+  border: 1px solid var(--primary-blue);
+  color: var(--primary-blue);
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: transparent;
+}
+
+.btn-bdg:hover:not(:disabled) {
+  background-color: var(--primary-blue);
+  color: var(--bg-beige);
+}
+
+.btn-bdg-filled {
+  display: inline-block;
+  padding: 15px 30px;
+  border: 1px solid var(--primary-blue);
+  background-color: var(--primary-blue);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-bdg-filled:hover:not(:disabled) {
+  background-color: #2d4a5c;
+  border-color: #2d4a5c;
+}
+
+.btn-bdg-filled:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Logo shape ──────────────────────────────────── */
+
+.logo-shape {
+  width: 36px;
+  height: 36px;
+  background-color: var(--white);
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(45deg);
+}
+
+.logo-shape-blue {
+  width: 32px;
+  height: 32px;
+  background-color: var(--primary-blue);
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(45deg);
+}
+
+/* ─── Divider ─────────────────────────────────────── */
+
+.divider-accent {
+  width: 60px;
+  height: 5px;
+  background-color: var(--accent-orange);
+  border: none;
+}
+
+/* ─── Template card ───────────────────────────────── */
+
+.template-card {
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.template-card:hover {
+  border-color: var(--primary-blue);
+}
+
+.template-card.selected {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 1px var(--primary-blue);
+}
