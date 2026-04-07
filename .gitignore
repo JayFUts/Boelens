@@ -48,3 +48,4 @@ next-env.d.ts
 
 # large template files
 *.pptx
+.claude/settings.local.json
